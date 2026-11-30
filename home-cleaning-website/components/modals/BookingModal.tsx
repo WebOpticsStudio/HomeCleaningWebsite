@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import { X, Check, Shield, ArrowRight } from "lucide-react";
-import { WhatsAppIcon } from "@/components/ui/Icons";
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -22,7 +21,6 @@ export function BookingModal({ isOpen, onClose, initialService }: BookingModalPr
   const [timeSlot, setTimeSlot] = useState("8 AM – 10 AM");
   const [minDate, setMinDate] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   // Set minDate to today's date in local time (YYYY-MM-DD)
   useEffect(() => {
@@ -45,7 +43,6 @@ export function BookingModal({ isOpen, onClose, initialService }: BookingModalPr
     setDate("");
     setTimeSlot("8 AM – 10 AM");
     setSubmitted(false);
-    setWhatsappUrl("");
   }, [initialService]);
 
   // Handler for closing modal that always resets form state
@@ -92,51 +89,6 @@ export function BookingModal({ isOpen, onClose, initialService }: BookingModalPr
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-
-    const price = calculatePrice();
-
-    let formattedDate = date;
-    if (date) {
-      try {
-        const parts = date.split("-");
-        if (parts.length === 3 && parts[1]) {
-          const y = parts[0];
-          const m = parseInt(parts[1], 10);
-          const d = parts[2];
-          const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-          formattedDate = `${d} ${months[m - 1] || ""} ${y}`;
-        }
-      } catch {
-        formattedDate = date;
-      }
-    }
-
-    const messageLines = [
-      "Hi CleanHome! I would like to book a cleaning service:",
-      "",
-      `*Full Name:* ${name.trim()}`,
-      `*Mobile Number:* ${phone.trim()}`,
-      email.trim() ? `*Email:* ${email.trim()}` : null,
-      `*Area / Locality:* ${area.trim()}`,
-      "",
-      `*Cleaning Service:* ${service}`,
-      `*Home Size:* ${homeSize}`,
-      `*Frequency:* ${frequency}`,
-      `*Preferred Date:* ${formattedDate}`,
-      `*Preferred Time:* ${timeSlot}`,
-      `*Estimated Price:* ${price}`,
-      "",
-      "Please confirm my booking slot. Thank you!"
-    ].filter(Boolean).join("\n");
-
-    const targetUrl = `https://wa.me/917338481383?text=${encodeURIComponent(messageLines)}`;
-    setWhatsappUrl(targetUrl);
-
-    // Open WhatsApp in a new tab / native application
-    if (typeof window !== "undefined") {
-      window.open(targetUrl, "_blank", "noopener,noreferrer");
-    }
-
     setSubmitted(true);
   };
 
@@ -178,29 +130,16 @@ export function BookingModal({ isOpen, onClose, initialService }: BookingModalPr
             <div className="w-14 h-14 bg-[#EAF5E9] text-[#48B900] rounded-full flex items-center justify-center mx-auto mb-4">
               <Check className="w-7 h-7 stroke-[2.5]" />
             </div>
-            <h4 className="text-xl font-bold text-[#102B4E] mb-2">Booking Request Sent!</h4>
+            <h4 className="text-xl font-bold text-[#102B4E] mb-2">Booking Request Submitted!</h4>
             <p className="text-xs text-[#5D6560] leading-relaxed max-w-sm mx-auto mb-6">
-              Thank you {name || "there"}! We are redirecting you to WhatsApp to confirm your request for <strong>{service}</strong> for your <strong>{homeSize}</strong> {area ? `in ${area} ` : ""}on <strong>{date || "your preferred date"}</strong> ({timeSlot}).
+              Thank you {name || "there"}! We have received your booking request for <strong>{service}</strong> for your <strong>{homeSize}</strong> {area ? `in ${area} ` : ""}on <strong>{date || "your preferred date"}</strong> ({timeSlot}). Our team will contact you shortly at <strong>{phone || "your mobile number"}</strong> to confirm your appointment.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">
-              {whatsappUrl && (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20BD5A] text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-xs transition-colors"
-                >
-                  <WhatsAppIcon className="w-4 h-4 fill-white text-white" />
-                  <span>Open in WhatsApp</span>
-                </a>
-              )}
-              <button
-                onClick={handleClose}
-                className="w-full sm:w-auto bg-[#48B900] hover:bg-[#3FA200] text-white text-xs font-semibold px-6 py-2.5 rounded-full transition-colors cursor-pointer"
-              >
-                Done
-              </button>
-            </div>
+            <button
+              onClick={handleClose}
+              className="bg-[#48B900] hover:bg-[#3FA200] text-white text-xs font-semibold px-8 py-2.5 rounded-full transition-colors cursor-pointer shadow-sm hover:shadow"
+            >
+              Done
+            </button>
           </div>
         ) : (
           /* 
