@@ -32,8 +32,8 @@ export function Navbar({ onBookCleaning }: NavbarProps) {
       setScrolled(window.scrollY > 15);
 
       // Section tracking for active green indicator on home page
-      const sections = ["contact", "about", "services", "home"];
-      const scrollPos = window.scrollY + 120;
+      const sections = ["contact", "gallery", "about", "services", "home"];
+      const scrollPos = window.scrollY + 140;
 
       for (const id of sections) {
         const el = document.getElementById(id);
@@ -54,6 +54,7 @@ export function Navbar({ onBookCleaning }: NavbarProps) {
     { label: "Home", href: isContactPage ? "/#home" : "#home", id: "home" },
     { label: "Services", href: isContactPage ? "/#services" : "#services", id: "services" },
     { label: "About Us", href: isContactPage ? "/#about" : "#about", id: "about" },
+    { label: "Gallery", href: isContactPage ? "/#gallery" : "#gallery", id: "gallery" },
     { label: "Contact", href: isContactPage ? "/contact" : "#contact", id: "contact" },
   ];
 
@@ -72,7 +73,7 @@ export function Navbar({ onBookCleaning }: NavbarProps) {
         </div>
 
         {/* Middle: Navigation links mathematically centred */}
-        <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-[34px] lg:gap-[42px] text-[15px] lg:text-[16px] leading-none">
+        <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-[22px] lg:gap-[32px] xl:gap-[38px] text-[15px] lg:text-[16px] leading-none">
           {navLinks.map((link) => {
             const isActive = isContactPage
               ? link.id === "contact"

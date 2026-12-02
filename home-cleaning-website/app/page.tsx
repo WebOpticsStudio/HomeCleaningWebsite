@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { AboutSection } from "@/components/sections/AboutSection";
+import { GallerySection } from "@/components/sections/GallerySection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { CtaBanner } from "@/components/sections/CtaBanner";
@@ -46,7 +47,10 @@ export default function HomePage() {
         {/* 5. About Us Section (Two Column: Dog & Family Photo + 2x2 Benefits) */}
         <AboutSection onLearnMore={() => handleOpenBooking("Deep Cleaning")} />
 
-        {/* 6. How It Works Section (4 Steps + Calmer Mind Visual) */}
+        {/* 6. Before & After Gallery Section (4 Rooms / 8 Photos with Interactive Sliders) */}
+        <GallerySection />
+
+        {/* 7. How It Works Section (4 Steps + Calmer Mind Visual) */}
         <HowItWorksSection />
 
         {/* 7. Customer Reviews Section (3 Testimonial Cards + 5 Stars) */}
